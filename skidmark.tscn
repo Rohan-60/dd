@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://chyukm77x6le7"]
+
+[ext_resource type="Script" uid="uid://bhtpcrpddv7om" path="res://skidmark.gd" id="1_io3yl"]
+
+[node name="skidmark" type="Node2D" unique_id=548490705]
+script = ExtResource("1_io3yl")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1615052045]
+width = 4.0

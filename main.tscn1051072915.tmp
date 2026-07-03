@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://m0cftf47i2ql"]
+
+[ext_resource type="Script" uid="uid://ovb7bv2m02hw" path="res://car.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://g7fp57d2qqct" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="Texture2D" uid="uid://dg6epmi8qty4l" path="res://simple-travel-car-top_view.svg" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://c02657ae7pcnj" path="res://camera_2d.gd" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://deivhylp6t2q8" path="res://freesound_community-car-idle-1-blyth-21-6-12-62010.mp3" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://d0k8yktmca884" path="res://image-removebg-preview (3).png" id="4_kek77"]
+[ext_resource type="Script" uid="uid://q62sjrmb8dpb" path="res://stats_panel.gd" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://cbkf65ks1hjb1" path="res://drift_marks.gd" id="7_5vw27"]
+[ext_resource type="Script" uid="uid://bxbxmt8kpirhu" path="res://screen_bounds.gd" id="8_kek77"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(155, 75)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1vivr"]
+particle_flag_disable_z = true
+spread = 40.0
+initial_velocity_min = 80.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.049999997
+scale_max = 0.5
+
+[node name="Main" type="Node2D" unique_id=1351200683]
+script = ExtResource("1_lquwl")
+
+[node name="skids" type="Node2D" parent="." unique_id=110628351]
+
+[node name="car" type="CharacterBody2D" parent="." unique_id=358623266]
+script = ExtResource("1_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="car" unique_id=1386756013]
+position = Vector2(3, 0.9999962)
+scale = Vector2(0.16393223, 0.17116922)
+texture = ExtResource("2_0xm2m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="car" unique_id=2049635661]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Smoke" type="GPUParticles2D" parent="car" unique_id=2002267791]
+position = Vector2(-80, 0)
+emitting = false
+amount = 50
+texture = ExtResource("4_kek77")
+lifetime = 0.4
+process_material = SubResource("ParticleProcessMaterial_1vivr")
+
+[node name="Camera2D" type="Camera2D" parent="car" unique_id=1929931223]
+enabled = false
+zoom = Vector2(0.7, 0.7)
+limit_enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 25.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_horizontal_offset = 0.2
+drag_vertical_offset = 0.2
+script = ExtResource("3_h2yge")
+
+[node name="EngineSound" type="AudioStreamPlayer2D" parent="car" unique_id=636652165]
+stream = ExtResource("4_1bvp3")
+autoplay = true
+
+[node name="StatsLayer" type="CanvasLayer" parent="." unique_id=1765465939]
+
+[node name="StatsPanel" type="Panel" parent="StatsLayer" unique_id=69948645]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+offset_right = 300.0
+offset_bottom = 220.0
+script = ExtResource("6_7mycd")
+
+[node name="VBox" type="VBoxContainer" parent="StatsLayer/StatsPanel" unique_id=2128125322]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="LabelKM" type="Label" parent="StatsLayer/StatsPanel/VBox" unique_id=375084071]
+layout_mode = 2
+
+[node name="LabelTime" type="Label" parent="StatsLayer/StatsPanel/VBox" unique_id=536295997]
+layout_mode = 2
+
+[node name="LabelLifetime" type="Label" parent="StatsLayer/StatsPanel/VBox" unique_id=1866830146]
+layout_mode = 2
+
+[node name="LabelTopSpeed" type="Label" parent="StatsLayer/StatsPanel/VBox" unique_id=2079238350]
+layout_mode = 2
+
+[node name="LabelDrifts" type="Label" parent="StatsLayer/StatsPanel/VBox" unique_id=892503378]
+layout_mode = 2
+
+[node name="LabelTopAngle" type="Label" parent="StatsLayer/StatsPanel/VBox" unique_id=208899958]
+layout_mode = 2
+
+[node name="DriftMarks" type="Node2D" parent="." unique_id=1672484789]
+script = ExtResource("7_5vw27")
+
+[node name="ScreenBounds" type="Node" parent="." unique_id=1311071456]
+script = ExtResource("8_kek77")
